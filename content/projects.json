@@ -60,7 +60,13 @@
     "platform": "PC (Steam)",
     "thumbnail": "/images/projects/punnet/punnet-cover.jpg",
     "images": [
-      "/images/projects/punnet/punnet-cover.jpg"
+      "/images/projects/punnet/punnet-cover.jpg",
+      "/images/projects/punnet/shot-1.jpg",
+      "/images/projects/punnet/shot-2.jpg",
+      "/images/projects/punnet/shot-3.jpg",
+      "/images/projects/punnet/shot-4.jpg",
+      "/images/projects/punnet/shot-5.jpg",
+      "/images/projects/punnet/shot-6.jpg"
     ],
     "video": "",
     "overview": "## Punnet\n\nPunnet takes the match-3 everyone knows and turns it into a run-based score engine, made with Sundries Games. Every match adds Value, every combo grows your Chain, and every level asks for a bigger number than the last.\n\n### Core Mechanics\n- **Swap, match, multiply**: every match scores, and every cascade that follows multiplies the whole move. Hit the target score before you run out of moves.\n- **Build your basket**: spend gold between levels on Charms that bend the scoring rules, Runes that upgrade your symbols and packs of new fruit and vegetable symbols.\n- **The board is your deck**: shape what spawns, then build combos that snowball.\n- **Bosses**: every few levels a boss changes the rules, so the build has to adapt.\n\n### My Role\nAs Lead Level Designer I designed the roguelike elements and balanced the game economy: what the shop offers, what it costs and how fast the score targets climb.",
