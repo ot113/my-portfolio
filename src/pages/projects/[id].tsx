@@ -27,8 +27,11 @@ export default function ProjectDetail({ project, mdxSource, nextProject }: Proje
     const levelNum = getLevelNumber(project.id);
 
     const hasLinks = project.links.github || project.links.demo || project.links.external;
-    // A playable itch.io build gets a button next to the title, not just a line in the links list
-    const playUrl = [project.links.demo, project.links.external].find((url) => url?.includes('itch.io'));
+    // A playable itch.io build, or failing that a Steam page, gets a button next to the title, not just a line in the links list
+    const storeLinks = [project.links.demo, project.links.external];
+    const itchUrl = storeLinks.find((url) => url?.includes('itch.io'));
+    const steamUrl = storeLinks.find((url) => url?.includes('store.steampowered.com'));
+    const playUrl = itchUrl ?? steamUrl;
 
     return (
         <div style={{ maxWidth: 1360, margin: '0 auto', padding: '48px 24px 96px' }}>
@@ -60,7 +63,7 @@ export default function ProjectDetail({ project, mdxSource, nextProject }: Proje
                         rel="noopener noreferrer"
                         className="play-btn"
                     >
-                        <span aria-hidden="true">▶</span> Play on itch.io
+                        <span aria-hidden="true">▶</span> {itchUrl ? 'Play on itch.io' : 'View on Steam'}
                     </a>
                 )}
             </Reveal>
