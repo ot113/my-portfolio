@@ -17,7 +17,7 @@ export default function PvZDeconstruction({ date, readingTime, excerpt }: PvZDec
 
     return (
         <div style={{ paddingTop: 48, paddingBottom: 96 }}>
-            <SEO title="How PvZ teaches without telling" description={excerpt} url="/blog/pvz-deconstruction" />
+            <SEO title="How PvZ teaches without telling" description={excerpt} />
             <ReadingProgress />
 
             <div style={{ maxWidth: 1360, margin: '0 auto', padding: '0 24px 40px' }}>

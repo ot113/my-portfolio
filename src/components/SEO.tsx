@@ -1,22 +1,25 @@
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 
 interface SEOProps {
     title?: string;
     description?: string;
     image?: string;
-    url?: string;
 }
 
+// Fixed on purpose: an outdated env var once pointed every canonical link at a dead address
+const SITE_URL = 'https://oguzcantaskin.com.tr';
 const SITE_NAME = "Oğuzcan Taşkın";
 const DEFAULT_DESCRIPTION = "Level Designer. Crafting player-driven experiences and thoughtful game systems.";
 const DEFAULT_IMAGE = "/images/og-image.jpg";
 
-export default function SEO({ title, description, image, url }: SEOProps) {
+export default function SEO({ title, description, image }: SEOProps) {
+    const router = useRouter();
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} / Level Designer`;
     const metaDescription = description ?? DEFAULT_DESCRIPTION;
-    const metaImage = image ?? DEFAULT_IMAGE;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://oguzcantaskin.com.tr';
-    const fullUrl = url ? `${siteUrl}${url}` : siteUrl;
+    const metaImage = image || DEFAULT_IMAGE;
+    // Each page is its own canonical address, without filters (?category=) or anchors
+    const fullUrl = `${SITE_URL}${router.asPath.split(/[?#]/)[0]}`;
     const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
     return (
@@ -32,7 +35,7 @@ export default function SEO({ title, description, image, url }: SEOProps) {
             <meta property="og:type" content="website" />
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={metaDescription} />
-            <meta property="og:image" content={`${siteUrl}${metaImage}`} />
+            <meta property="og:image" content={`${SITE_URL}${metaImage}`} />
             <meta property="og:url" content={fullUrl} />
             <meta property="og:site_name" content={SITE_NAME} />
 
@@ -40,7 +43,7 @@ export default function SEO({ title, description, image, url }: SEOProps) {
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={fullTitle} />
             <meta name="twitter:description" content={metaDescription} />
-            <meta name="twitter:image" content={`${siteUrl}${metaImage}`} />
+            <meta name="twitter:image" content={`${SITE_URL}${metaImage}`} />
 
             <link rel="canonical" href={fullUrl} />
             {/* ?v= busts browsers' favicon cache, which ignores normal reloads; bump it when the icon changes */}

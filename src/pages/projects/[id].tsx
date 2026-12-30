@@ -35,7 +35,7 @@ export default function ProjectDetail({ project, mdxSource, nextProject }: Proje
 
     return (
         <div style={{ maxWidth: 1360, margin: '0 auto', padding: '48px 24px 96px' }}>
-            <SEO title={project.title} description={project.description} />
+            <SEO title={project.title} description={project.description} image={project.thumbnail} />
 
             <Link href="/projects" className="label" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 48 }}>
                 <span>←</span> Projects
